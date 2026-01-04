@@ -3,7 +3,7 @@
 ![Honeycam 2026-01-04 16-44-07](https://github.com/user-attachments/assets/839d5d9c-39f6-4b93-848e-2bc60f995a92)
 
 [![npm version](https://img.shields.io/npm/v/vive-floating-box)](https://www.npmjs.com/package/vive-floating-box)
-[![git link](https://img.shields.io/badge/git_link-blue)](https://github.com/Ivex0002/vive-floating-box_test-project)
+[![git link](https://img.shields.io/badge/git_link-blue)](https://github.com/Ivex0002/vive-floating-box)
 
 A React component that creates floating elements that subtly follow mouse movement, creating an engaging interactive experience.
 
