@@ -1,73 +1,81 @@
-# React + TypeScript + Vite
+# Vive Floating Box
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![Honeycam 2026-01-04 16-44-07](https://github.com/user-attachments/assets/839d5d9c-39f6-4b93-848e-2bc60f995a92)
 
-Currently, two official plugins are available:
+[![npm version](https://img.shields.io/npm/v/vive-floating-box)](https://www.npmjs.com/package/vive-floating-box)
+[![git link](https://img.shields.io/badge/git_link-blue)](https://github.com/Ivex0002/vive-floating-box_test-project)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+A React component that creates floating elements that subtly follow mouse movement, creating an engaging interactive experience.
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install vive-floating-box
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Usage
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```tsx
+import React from 'react';
+import { FloatingBox } from 'vive-floating-box';
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+function App() {
+  return (
+    <div>   // adjust location here
+        <FloatingBox
+          isOn={true} // custom on/off option
+          moveRate={0.02} // move rate per mouse position
+          onlyActiveHover={false} // on/off option preset : hover
+          useHoverScaleUp={true} // scale up when hover
+        >
+          <button onClick={() => setCount((count) => count + 1)}> // your contents
+            count is {count}
+          </button>
+        </FloatingBox>
+    <div>
+  );
+}
 ```
+
+## ~~Css Usage~~
+
+~~this component's css style~~
+
+<del>
+<pre>
+<code class="language-css">
+.box_move {
+  position: relative;
+  z-index: 999;
+  will-change: transform;
+  width: fit-content;
+  height: fit-content;
+}
+.box_size {
+  transition: transform 0.35s cubic-bezier(0.7, -0.5, 0.4, 1.5);
+}
+.box_size:hover {
+  transform: scale(1.13);
+}
+</code>
+</pre>
+</del>
+
+### 1.1 update : NO CSS FILE anymore
+
+this component no longer relies on external CSS files.
+All visual behavior is now handled through inline styles.
+
+## Props
+
+| Prop            | Type      | Default | Description                                                   |
+| :-------------- | :-------- | :------ | :------------------------------------------------------------ |
+| children        | ReactNode | -       | Content to be rendered inside the floating box                |
+| moveRate        | number    | 0.02    | How much the element moves in response to mouse movement      |
+| isOn            | boolean   | true    | Whether the floating effect is active                         |
+| onlyActiveHover | boolean   | false   | Only activate when hovering over the element for optimization |
+| useHoverScaleUp | boolean   | true    | Enable scale up effect on hover                               |
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
